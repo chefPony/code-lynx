@@ -1,0 +1,18 @@
+[project]
+name = "code-lynx"
+version = "0.1.0"
+description = "VSCode extension to run a lightweight AI code assistant locally, on CPU."
+authors = [
+    {name = "Alberto Azzolin alberto.azzolin@protonmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi (>=0.118.3,<0.119.0)",
+    "llama-cpp-python (>=0.3.16,<0.4.0)"
+]
+
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
