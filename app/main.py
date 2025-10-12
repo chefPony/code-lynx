@@ -4,16 +4,11 @@ from fastapi import FastAPI
 from llama_cpp import Llama
 from .routes import chat
 
-models = {}
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-#    models["StarCoder2-3B"] = Llama(model_path="./models/starcoder2-3b-Q5_K_S.gguf")
-#    yield
-#    models.clear()
-    foo = 1
+    app.state.model = Llama(model_path="./llms/codellama-7b-instruct.Q4_K_M.gguf", chat_format="llama2")
     yield
-
+    
 app = FastAPI(lifespan=lifespan)
 
 @app.get("/")

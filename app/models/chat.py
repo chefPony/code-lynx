@@ -8,7 +8,7 @@ class Message(BaseModel):
 
 class ChatRequest(BaseModel):
     messages: List[Message]
-    temperature: Optional[float] = 0.7
+    temperature: Optional[float] = 0.2
     max_tokens: Optional[int] = 256
 
 class ChatResponse(BaseModel):
